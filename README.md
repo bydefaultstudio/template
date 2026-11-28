@@ -17,7 +17,7 @@ This project includes:
 - A **brand theme** (`assets/css/theme.css`) for per-project visual identity (fonts, colours, logo)
 - Clear **layout and spacing rules** for consistent page structure
 - Documented **best practices** for CSS, JavaScript, and HTML
-- **Session handovers**: three plain markdown files that let work resume cleanly across sessions
+- **Session handovers**: one markdown file per unfinished branch, so work resumes cleanly across sessions
 
 ## Getting Started
 
@@ -93,7 +93,7 @@ template/
 │       └── theme-toggle.js    # dark-mode toggle
 ├── docs/                      # markdown guides
 ├── handovers/
-│   └── HANDOVER.md            # where the work stands right now
+│   └── README.md              # one handover per branch with unfinished work
 ├── templates/                 # page and component boilerplate
 ├── vendor/
 │   └── design-system-react/   # React adapters (synced, bundler input)
@@ -101,9 +101,7 @@ template/
 ├── CLAUDE.md                  # development rules (authoritative)
 ├── DESIGN.md                  # design rules (synced)
 ├── PROJECT_BRIEF.md           # project goals and constraints
-├── PROJECT_PROGRESS.md        # dated log of what shipped
 ├── README.md
-├── ROADMAP.md                 # ideas not yet started
 ├── index.html                 # starter homepage (replace this)
 └── package.json               # design system dependency and bd-sync postinstall
 ```
@@ -142,13 +140,12 @@ Every project uses a fixed local address. For this project, it is:
 
 ## Session handovers
 
-Work state lives in three files, split by tense:
+Notes are written once, where they are read:
 
-- `ROADMAP.md` (ideas not yet started)
-- `handovers/HANDOVER.md` (where the work stands right now, rewritten each session)
-- `PROJECT_PROGRESS.md` (what has shipped, appended and dated with newest first)
+- `handovers/<branch>.md`: where unfinished work on a branch stands. Rewritten at each stop, deleted in the pull request that ships the work
+- The pull request description: what shipped, and why
 
-Read the handover at the start of a session and rewrite it at the end. `CLAUDE.md` §14 has the detail.
+Read the branch handover at the start of a session and rewrite it at the end. When the work is finished, it becomes the pull request description and the file is deleted. `CLAUDE.md` §14 has the detail.
 
 ## Deployment
 
