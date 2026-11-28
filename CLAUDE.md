@@ -487,6 +487,10 @@ one **immediately after context compaction**, without being asked: detail from
 earlier in the session is already summarised at that point and degrades further
 with each subsequent compaction.
 
+### Notes files merge themselves
+
+`.gitattributes` merges `PROJECT_PROGRESS.md`, `**/log.md` and `**/decisions.md` with git's built-in `union` driver, so parallel sessions adding entries never conflict. It works only on a local merge (GitHub's merge button ignores it), so merge `main` into the branch before the pull request merges. Handovers and `ROADMAP.md` keep normal merging, and each handover has one writer. `/bd:handover` adds any missing lines.
+
 ### Multiple handovers
 
 One handover per project is the standard. Split into

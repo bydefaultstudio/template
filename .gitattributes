@@ -1,0 +1,6 @@
+# Notes files are only ever added to, so a merge keeps both sides (/bd:handover)
+PROJECT_PROGRESS.md merge=union
+**/log.md merge=union
+**/decisions.md merge=union
+# Synced plugin copies are replaced by the sync, never merged line by line
+.claude/** !merge
