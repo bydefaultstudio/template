@@ -21,18 +21,17 @@ Before generating or modifying code, treat the following as authoritative:
 
 **Start of every session, read these first:**
 
-1. `handovers/HANDOVER.md`: where the last session left off, what is half-finished, known traps. Plus any `handovers/HANDOVER-<topic>.md`. This is the fastest path back into context; read it before anything else, then check it against `git log`, because git is the fact (see §14)
-2. `PROJECT_PROGRESS.md`: what has already shipped
-3. `ROADMAP.md`: direction not yet started
+1. `handovers/<branch>.md`: this branch's handover, if it has one: where the last session stopped and the draft pull request description. Read it and check it against `git log` (see §14)
+2. The last few merged pull requests: what has already shipped
 
 **Local files:**
 
-4. `PROJECT_BRIEF.md`: project intent and constraints
-5. `DESIGN.md`: design rules, synced from the package
-6. `docs/brand-book.md`: brand identity preview and theming
-7. `docs/seo-best-practices.md`: SEO meta tags and social sharing
-8. `docs/folder-structure.md`: file organization rules
-9. `docs/setup.md`: project setup and customization
+3. `PROJECT_BRIEF.md`: project intent and constraints
+4. `DESIGN.md`: design rules, synced from the package
+5. `docs/brand-book.md`: brand identity preview and theming
+6. `docs/seo-best-practices.md`: SEO meta tags and social sharing
+7. `docs/folder-structure.md`: file organization rules
+8. `docs/setup.md`: project setup and customization
 
 **Canonical design system docs** (fetch with WebFetch when needed):
 
@@ -360,10 +359,9 @@ After gathering answers:
    The pin and the `serve` script are the only two that bind the port; the
    rest are documentation that goes stale silently. Tell the user the
    project's address, `http://localhost:<port>/`.
-5. Replace the starter contents of `ROADMAP.md` with something real for this
-   project, then rewrite `handovers/HANDOVER.md` to record where onboarding
-   left things (see §14)
-6. Point the user at the remaining Quick Checklist items in `docs/setup.md` (logo, favicons, fonts) for when those assets are available
+5. Point the user at the remaining Quick Checklist items in `docs/setup.md` (logo, favicons, fonts) for when those assets are available
+6. If onboarding leaves work unfinished, write `handovers/<branch>.md` to
+   record where it stopped (see §14). Finished onboarding needs no handover
 
 This must happen before any other work begins.
 
@@ -430,74 +428,41 @@ If you learn something important about the project that isn't in the docs, save 
 
 ## 14. Session Continuity
 
-Three documents carry state across sessions. They differ by **tense**, and
-keeping that boundary is what stops any one of them turning into a dumping
-ground.
+Notes are written once, where they are read.
 
-| File | Tense | Answers | Lifecycle |
-| --- | --- | --- | --- |
-| `ROADMAP.md` | Future | What we might do | Edited freely; items leave when started |
-| `handovers/HANDOVER.md` | Present | Where the work stands right now | **Rewritten** each session |
-| `PROJECT_PROGRESS.md` | Past | What actually shipped | **Appended**, dated, newest first |
+| What | Home | Lifecycle |
+| --- | --- | --- |
+| Unfinished work | `handovers/<branch>.md` (every `/` in the branch name becomes `-`) | Pushed with the branch, rewritten at each stop, deleted in the pull request that ships the work |
+| What shipped | The pull request description: What changed, Why, Decisions, Follow-ups | Written once, when the pull request opens |
+| Ideas and debt | The handover's *Next*, or the pull request's *Follow-ups* | Keep them in the pull request's *Follow-ups* or your issue tracker |
 
-The handover is a baton, not a log. It is replaced wholesale every session: if
-it were appended to, it would just become a second progress file. Anything worth
-keeping permanently moves to `PROJECT_PROGRESS.md` before the rewrite.
+The branch handover doubles as the draft pull request description: What
+changed, Why, Decisions, In flight, Next, and a paste-ready prompt that starts
+the next session cold.
 
 ### Start of every session
 
-Read `handovers/HANDOVER.md` first, plus any `handovers/HANDOVER-<topic>.md`,
-then `PROJECT_PROGRESS.md` for history and `ROADMAP.md` for direction. Then
-**verify the handover against git** (`git log`, `git status`) before planning:
-a handover is a claim written before the last commits landed, and git is the
-fact.
+Read this branch's handover, `handovers/<branch>.md`, if it has one, and skim
+the last few merged pull requests. Then **check the handover against git**
+(`git log`, `git status`) before planning: a handover is a claim written before
+the last commits landed, and git is the fact.
 
-### As work lands
+### End of every session, and when the work is finished
 
-Update the tracking documents with each meaningful commit, not in a sweep at
-the end:
+- **Work unfinished:** rewrite `handovers/<branch>.md` (what changed, why,
+  decisions, in flight, next, and a paste-ready prompt for the next session),
+  commit it and push the branch.
+- **Work finished:** merge `main` into the branch, write the pull request
+  description (What changed, Why, Decisions, Follow-ups) from the handover and
+  `git log main..HEAD`, delete the handover in the branch, and open the pull
+  request.
 
-- **`PROJECT_PROGRESS.md`**: record what the commit shipped under a `YYYY-MM-DD`
-  heading, newest first. Write what changed and why; the commit subject is
-  already in the log, so repeating it verbatim adds nothing.
-- **`ROADMAP.md`**: delete anything the commit completed or made obsolete, and
-  add any debt or idea it surfaced. A roadmap that only ever grows is one nobody
-  trusts.
-- **`handovers/HANDOVER.md`**: refresh *Status* and *In flight* if the commit
-  moved them. A full rewrite is only needed at session end.
-
-Skip this for commits a future session would not care about: typo and
-formatting fixes.
-
-Waiting until the end of a session to write this up is how it gets skipped, and
-it is also when the detail is thinnest: by then the reasoning behind a change
-three hours ago has already been compacted away.
-
-### End of every session
-
-1. Move newly-shipped work into `PROJECT_PROGRESS.md` (dated, newest first)
-2. Prune `ROADMAP.md`: delete what shipped, add what the session surfaced
-3. Rewrite `handovers/HANDOVER.md` with what is live: status, what shipped, in
-   flight, key files, gotchas
-4. End it with a fenced, paste-ready prompt that starts the next session cold
-
-Do this whenever work pauses, not only at a tidy stopping point. A session that
-ends mid-task is exactly the one where the handover pays for itself. Also write
-one **immediately after context compaction**, without being asked: detail from
-earlier in the session is already summarised at that point and degrades further
-with each subsequent compaction.
+Do this whenever work pauses, not only at a tidy stopping point, and straight
+after context compaction, without being asked.
 
 ### Notes files merge themselves
 
-`.gitattributes` merges `PROJECT_PROGRESS.md`, `**/log.md` and `**/decisions.md` with git's built-in `union` driver, so parallel sessions adding entries never conflict. It works only on a local merge (GitHub's merge button ignores it), so merge `main` into the branch before the pull request merges. Handovers and `ROADMAP.md` keep normal merging, and each handover has one writer. `/bd:handover` adds any missing lines.
-
-### Multiple handovers
-
-One handover per project is the standard. Split into
-`handovers/HANDOVER-<topic>.md` only when genuinely separate tracks are in flight
-at once and merging them would confuse rather than help. Name by topic, never by
-date (`HANDOVER-nav-rebuild.md`, not `HANDOVER-july.md`), and note the split in
-`handovers/HANDOVER.md` so the default file stays the index.
+`.gitattributes` merges `**/log.md` and `**/decisions.md` with git's built-in `union` driver, so parallel sessions adding entries never conflict. It works only on a local merge (GitHub's merge button ignores it), so merge `main` into the branch before the pull request merges. Handovers keep normal merging, and each handover has one writer.
 
 ---
 

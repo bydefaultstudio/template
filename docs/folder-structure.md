@@ -19,12 +19,10 @@ index.html              → Starter page (replace with project homepage)
 CLAUDE.md               → Claude Code development rules (authoritative)
 README.md               → Project overview and getting started
 PROJECT_BRIEF.md        → Project brief and requirements
-ROADMAP.md              → Ideas and debt not yet started
-PROJECT_PROGRESS.md     → Dated log of what has shipped
 DESIGN.md               → Design rules: synced, gitignored, never hand-edited
 package.json            → npm manifest: design system dependency + bd-sync postinstall
 handovers/
-  HANDOVER.md           → Where the work stands right now (rewritten each session)
+  README.md             → One handover per branch with unfinished work
 .claude/
   settings.json         → Session hook: onboarding check
 .vscode/
@@ -70,7 +68,7 @@ Each project pins one fixed local address: this one is `http://localhost:2700/`,
 
 ## Session continuity
 
-`ROADMAP.md` (future) → `handovers/HANDOVER.md` (present) → `PROJECT_PROGRESS.md` (past). Split by tense so none of them becomes a dumping ground; the handover is rewritten each session while progress is appended. Read the handover at the start of a session and rewrite it at the end. See `CLAUDE.md` §14.
+Unfinished work on a branch keeps one file, `handovers/<branch>.md`, pushed with the branch and rewritten at each stop. When the work is finished it becomes the pull request description, and the file is deleted in that pull request. What shipped lives in merged pull requests. See `CLAUDE.md` §14.
 
 ## assets/css/
 

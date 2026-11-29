@@ -175,7 +175,6 @@ This pairs with Dependabot (`.github/dependabot.yml`): when a new design system 
 - [ ] Replace logo in `assets/images/logo.svg`
 - [ ] Replace favicons in `assets/icons/`
 - [ ] Fill in `PROJECT_BRIEF.md`
-- [ ] Replace the starter `ROADMAP.md` and `handovers/HANDOVER.md`
 - [ ] Review and customize documentation
 
 ---
